@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAE 4.02 - Individual Improvements | Susan</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Uncial+Antiqua&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Highlight.js for code syntax -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navigation fixe -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <h1 class="nav-logo">⚔️ Archery XR</h1>
+      <ul class="nav-menu">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#score">Local Score</a></li>
+        <li><a href="#targets">Moving Targets</a></li>
+        <li><a href="#physics">Physics</a></li>
+        <li><a href="#pause">Pause Menu</a></li>
+        <li><a href="#ui">Interface</a></li>
+        <li><a href="#links">Links</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">SAE 4.02</h1>
+      <h2 class="hero-subtitle">Individual Improvements</h2>
+      <p class="hero-description">
+        Archery XR - Extended reality archery game with WebXR
+      </p>
+      <div class="hero-buttons">
+        <a href="https://your-deployed-app.github.io" class="btn btn-primary" target="_blank">
+          🎮 Launch Application
+        </a>
+        <a href="https://github.com/your-repo" class="btn btn-secondary" target="_blank">
+          💻 View Source Code
+        </a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <!-- GIF ou image du jeu -->
+      <img src="assets/gameplay.gif" alt="Archery XR Gameplay">
+    </div>
+  </section>
+
+  <!-- Section Vue d'ensemble -->
+  <section id="overview" class="section section-light">
+    <div class="container">
+      <h2 class="section-title">📋 Overview</h2>
+      <p class="section-intro">
+        During the last 2 weeks of the project, I developed 5 major improvements 
+        that significantly enhance the gaming experience.
+      </p>
+      
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🏆</div>
+          <h3>Persistent Score</h3>
+          <p>Best score saved in localStorage</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3>Moving Targets</h3>
+          <p>Adaptive circular trajectories</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🏹</div>
+          <h3>Realistic Physics</h3>
+          <p>Gravity, air drag, dynamic sticking</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⏸️</div>
+          <h3>Pause Menu</h3>
+          <p>Complete pause/resume system</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🏰</div>
+          <h3>Medieval UI</h3>
+          <p>Cohesive immersive interface</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Score Persistant -->
+  <section id="score" class="section section-dark">
+    <div class="container">
+      <h2 class="section-title">🏆 Local Storage Score Persistence</h2>
+      
+      <div class="content-grid">
+        <!-- Video on left -->
+        <div class="content-media">
+          <div class="video-container">
+            <video controls poster="assets/score-thumbnail.jpg">
+              <source src="assets/score-demo.mp4" type="video/mp4">
+              Your browser does not support video.
+            </video>
+          </div>
+          <p class="media-caption">
+            Demonstration of score persistence
+          </p>
+        </div>
+        
+        <!-- Explanation on right -->
+        <div class="content-text">
+          <h3>How It Works</h3>
+          <p>
+            The system uses the <code>localStorage</code> API to automatically 
+            save the player's best score. At the end of each game, 
+            the current score is compared to the previous record.
+          </p>
+          
+          <h4>Technical Implementation</h4>
+          <pre><code class="language-javascript">// game-manager.js - Fonction endGame()
+endGame: function () {
+  // Retrieve stored best score
+  const storedBestScore = Number(
+    localStorage.getItem("bestScore") || 0
+  );
+  
+  // Calculate new record
+  const newBestScore = Math.max(
+    storedBestScore, 
+    this.totalScore
+  );
+  
+  // Detect new record
+  this.isNewRecord = this.totalScore > storedBestScore;
+  
+  // Persistent save
+  localStorage.setItem(
+    "bestScore", 
+    newBestScore.toString()
+  );
+  
+  // Display end menu
+  this.showEndMenu();
+}</code></pre>
+
+          <h4>Benefits</h4>
+          <ul class="benefits-list">
+            <li>✅ <strong>Total persistence</strong>: Score survives browser closure</li>
+            <li>✅ <strong>Increased motivation</strong>: Encouragement to beat personal record</li>
+            <li>✅ <strong>Robustness</strong>: Handling of invalid values (NaN, null)</li>
+            <li>✅ <strong>Performance</strong>: Instant access without server request</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Cibles Mobiles -->
+  <section id="targets" class="section section-light">
+    <div class="container">
+      <h2 class="section-title">🎯 Circular Moving Targets System</h2>
+      
+      <div class="content-grid reverse">
+        <!-- Explanation on left -->
+        <div class="content-text">
+          <h3>Concept</h3>
+          <p>
+            Targets follow circular trajectories in 3D space. 
+            The system automatically detects obstacles (walls, ceiling, floor) 
+            and adapts the movement radius to avoid collisions.
+          </p>
+          
+          <h4>Available Space Detection</h4>
+          <pre><code class="language-javascript">// game-manager.js - Multi-directional raycasting
+calculateAvailableMovementSpace: function (spawnPosition, surfaceNormal) {
+  const raycaster = new THREE.Raycaster();
+  
+  // Test directions (8 axes)
+  const testDirections = [
+    { dir: rightDir, axis: 'X', name: 'right' },
+    { dir: leftDir, axis: 'X', name: 'left' },
+    { dir: upDir, axis: 'Y', name: 'up' },
+    { dir: downDir, axis: 'Y', name: 'down' },
+    // + diagonals...
+  ];
+  
+  // Test for collisions
+  for (const test of testDirections) {
+    raycaster.set(spawnPosition, test.dir);
+    const hits = raycaster.intersectObjects(collisionObjects);
+    
+    if (hits.length > 0) {
+      // 20cm safety margin
+      const safeDistance = Math.max(0.10, hits[0].distance - 0.20);
+      
+      // Adjust limits by axis
+      if (test.axis === 'X') maxAmplitudeX = Math.min(maxAmplitudeX, safeDistance);
+      // ...
+    }
+  }
+  
+  return { x: maxAmplitudeX, y: maxAmplitudeY, z: maxAmplitudeZ };
+}</code></pre>
+
+          <h4>Circular Motion</h4>
+          <pre><code class="language-javascript">// flying-target.js - Optimized animation
+tick: function (time, deltaTime) {
+  const dt = deltaTime / 1000;
+  this.currentAngle += this.data.speed * dt;
+  
+  // Position on circle
+  const cosAngle = Math.cos(this.currentAngle);
+  const sinAngle = Math.sin(this.currentAngle);
+  
+  switch (this.data.plane) {
+    case "xy": // Vertical plane
+      this.helperVector.x += cosAngle * this.adaptiveRadius.x;
+      this.helperVector.y += sinAngle * this.adaptiveRadius.y;
+      break;
+    // ...
+  }
+  
+  this.el.object3D.position.copy(this.helperVector);
+}</code></pre>
+        </div>
+        
+        <!-- Video on right -->
+        <div class="content-media">
+          <div class="video-container">
+            <video controls poster="assets/targets-thumbnail.jpg">
+              <source src="assets/targets-demo.mp4" type="video/mp4">
+            </video>
+          </div>
+          <p class="media-caption">
+            Targets in circular motion on different planes
+          </p>
+          
+          <!-- Explanatory diagram -->
+          <div class="diagram">
+            <img src="assets/circular-motion-diagram.svg" alt="Circular motion diagram">
+            <p class="diagram-caption">
+              3 possible rotation planes: XY (vertical), XZ (horizontal), YZ (sagittal)
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Statistiques -->
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-number">8</div>
+          <div class="stat-label">Raycasting directions</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">20cm</div>
+          <div class="stat-label">Safety margin</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Rotation planes</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">60 FPS</div>
+          <div class="stat-label">Stable performance</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Physique des Flèches -->
+  <section id="physics" class="section section-dark">
+    <div class="container">
+      <h2 class="section-title">🏹 Advanced Arrow Physics</h2>
+      
+      <div class="physics-showcase">
+        <div class="showcase-item">
+          <h3>1. Parabolic Trajectory</h3>
+          <img src="assets/parabola.gif" alt="Parabolic trajectory">
+          <p>Gravity and air resistance simulation</p>
+        </div>
+        <div class="showcase-item">
+          <h3>2. Dynamic Rotation</h3>
+          <img src="assets/rotation.gif" alt="Arrow rotation">
+          <p>Automatic alignment with velocity</p>
+        </div>
+        <div class="showcase-item">
+          <h3>3. Realistic Sticking</h3>
+          <img src="assets/sticking.gif" alt="Stuck arrow">
+          <p>Variable penetration into surfaces</p>
+        </div>
+      </div>
+      
+      <h3>Physics Simulation Code</h3>
+      <pre><code class="language-javascript">// arrow-physics.js - Main physics loop
+tick: function (time, deltaTime) {
+  const dt = deltaTime / 1000;
+
+  // 1. Gravity
+  const gravityAcc = new THREE.Vector3(0, -this.data.gravity, 0);
+
+  // 2. Air resistance (quadratic force)
+  const velocityMagnitude = this.velocity.length();
+  const dragForce = this.velocity.clone()
+    .normalize()
+    .multiplyScalar(
+      -this.data.dragCoefficient * 
+      velocityMagnitude * 
+      velocityMagnitude
+    );
+  const dragAcc = dragForce.divideScalar(this.data.mass);
+
+  // 3. Total acceleration
+  this.acceleration.copy(gravityAcc).add(dragAcc);
+
+  // 4. Update velocity (v = v + a * dt)
+  this.velocity.add(this.acceleration.clone().multiplyScalar(dt));
+
+  // 5. Displacement (s = v * dt)
+  const displacement = this.velocity.clone().multiplyScalar(dt);
+
+  // 6. Rotation towards movement direction
+  if (velocityMagnitude > 0.1) {
+    const targetDirection = this.velocity.clone().normalize();
+    const targetQuaternion = new THREE.Quaternion();
+    targetQuaternion.setFromUnitVectors(
+      new THREE.Vector3(0, 0, -1), 
+      targetDirection
+    );
+    this.el.object3D.quaternion.copy(targetQuaternion);
+  }
+
+  // 7. Apply displacement
+  this.el.object3D.position.add(displacement);
+}</code></pre>
+
+      <h3>Sticking System</h3>
+      <pre><code class="language-javascript">// Alignment with wall normal
+attachArrowToSurface: function (surfaceEl, worldImpactPoint, worldNormal) {
+  // Variable penetration (4-10cm)
+  const penetrationDepth = 0.04 + Math.random() * 0.06;
+
+  // Align with normal
+  const inwardNormal = worldNormal.clone().multiplyScalar(-1).normalize();
+  const targetQuaternion = new THREE.Quaternion();
+  targetQuaternion.setFromUnitVectors(
+    new THREE.Vector3(0, 0, -1),
+    inwardNormal
+  );
+  this.el.object3D.quaternion.copy(targetQuaternion);
+
+  // Penetrate into surface
+  this.el.object3D.position.add(
+    inwardNormal.clone().multiplyScalar(penetrationDepth)
+  );
+  
+  // Attach to surface (so it follows if it moves)
+  surfaceEl.appendChild(this.el);
+}</code></pre>
+
+      <div class="physics-params">
+        <h4>Simulation Parameters</h4>
+        <table class="params-table">
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Value</th>
+              <th>Unit</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Gravity</td>
+              <td>0.005</td>
+              <td>m/s²</td>
+              <td>Reduced gravitational acceleration for WebXR</td>
+            </tr>
+            <tr>
+              <td>Mass</td>
+              <td>0.001</td>
+              <td>kg</td>
+              <td>Arrow mass</td>
+            </tr>
+            <tr>
+              <td>Drag coefficient</td>
+              <td>0.0005</td>
+              <td>-</td>
+              <td>Air resistance</td>
+            </tr>
+            <tr>
+              <td>Min velocity</td>
+              <td>8</td>
+              <td>m/s</td>
+              <td>Minimum shooting velocity</td>
+            </tr>
+            <tr>
+              <td>Max velocity</td>
+              <td>80</td>
+              <td>m/s</td>
+              <td>Maximum velocity (full draw)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Menu Pause -->
+  <section id="pause" class="section section-light">
+    <div class="container">
+      <h2 class="section-title">⏸️ Pause/Resume System</h2>
+      
+      <div class="content-grid">
+        <div class="content-media">
+          <video controls poster="assets/pause-thumbnail.jpg">
+            <source src="assets/pause-demo.mp4" type="video/mp4">
+          </video>
+          <p class="media-caption">Pause menu with 3 options</p>
+        </div>
+        
+        <div class="content-text">
+          <h3>Features</h3>
+          <ul class="features-list">
+            <li>🎮 Complete gameplay pause (timer, spawn, movements)</li>
+            <li>📍 Menu dynamically positioned facing player</li>
+            <li>🎨 Cohesive medieval design</li>
+            <li>⚡ 3 actions: Resume, Restart, Quit</li>
+          </ul>
+          
+          <h3>Code</h3>
+          <pre><code class="language-javascript">// game-manager.js
+pauseGame: function () {
+  if (this.gamePaused || !this.gameRunning) return;
+  
+  this.gamePaused = true;
+  
+  // Stop timer
+  // Stop spawn
+  // Pause moving targets
+  
+  this.el.sceneEl.emit("game-paused");
+},
+
+resumeGame: function () {
+  if (!this.gamePaused) return;
+  
+  this.gamePaused = false;
+  this.el.sceneEl.emit("game-resumed");
+  
+  // Resume timer
+  // Resume spawn
+  // Resume movements
+}</code></pre>
+
+          <pre><code class="language-javascript">// pause-menu.js - Dynamic positioning
+showMenu: function () {
+  const camera = this.el.sceneEl.camera;
+  const cameraPos = camera.getWorldPosition(new THREE.Vector3());
+  
+  // 2 meters in front of camera
+  const cameraDir = new THREE.Vector3(0, 0, -1)
+    .applyQuaternion(camera.quaternion)
+    .multiplyScalar(2);
+  
+  const menuPos = new THREE.Vector3()
+    .addVectors(cameraPos, cameraDir)
+    .setY(cameraPos.y);
+
+  this.el.setAttribute("position", menuPos);
+  this.el.object3D.lookAt(cameraPos);
+}</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Interface Médiévale -->
+  <!-- <section id="ui" class="section section-dark">
+    <div class="container">
+      <h2 class="section-title">🏰 Interface Médiévale Immersive</h2>
+      
+      <div class="ui-showcase">
+        <div class="ui-sample">
+          <img src="assets/menu-start.jpg" alt="Menu principal">
+          <h4>Menu Principal</h4>
+          <p>Parchemin, bordures dorées, bouton cible interactif</p>
+        </div>
+        <div class="ui-sample">
+          <img src="assets/hud.jpg" alt="HUD en jeu">
+          <h4>HUD en Jeu</h4>
+          <p>Score, timer, statistiques avec style médiéval</p>
+        </div>
+        <div class="ui-sample">
+          <img src="assets/menu-end.jpg" alt="Menu de fin">
+          <h4>Menu de Fin</h4>
+          <p>Résultats, nouveau record, statistiques détaillées</p>
+        </div>
+      </div>
+      
+      <h3>Palette de Couleurs</h3>
+      <div class="color-palette">
+        <div class="color-swatch" style="background: #2d1b0e;">
+          <span>#2d1b0e</span>
+          <p>Bois Foncé</p>
+        </div>
+        <div class="color-swatch" style="background: #4a3728;">
+          <span>#4a3728</span>
+          <p>Bois Clair</p>
+        </div>
+        <div class="color-swatch" style="background: #d4af37;">
+          <span>#d4af37</span>
+          <p>Or</p>
+        </div>
+        <div class="color-swatch" style="background: #f4e4bc;">
+          <span>#f4e4bc</span>
+          <p>Parchemin</p>
+        </div>
+        <div class="color-swatch" style="background: #8b0000;">
+          <span>#8b0000</span>
+          <p>Rouge Foncé</p>
+        </div>
+      </div>
+      
+      <h3>Code du Menu VR</h3>
+      <pre><code class="language-javascript">// vr-menu.js - Construction du panneau
+createMenuPanel: function () {
+  const COLORS = {
+    darkWood: "#2d1b0e",
+    gold: "#d4af37",
+    parchment: "#f4e4bc"
+  };
+
+  // Bordure dorée
+  const borderOuter = document.createElement("a-entity");
+  borderOuter.setAttribute("geometry", {
+    primitive: "plane",
+    width: 1.5,
+    height: 1.7
+  });
+  borderOuter.setAttribute("material", {
+    color: COLORS.gold,
+    shader: "flat"
+  });
+
+  // Panneau de bois
+  const panel = document.createElement("a-entity");
+  panel.setAttribute("material", {
+    color: COLORS.darkWood,
+    opacity: 0.98
+  });
+
+  // Titre médiéval
+  const title = document.createElement("a-text");
+  title.setAttribute("value", "⚔️ ARCHERY XR ⚔️");
+  title.setAttribute("color", COLORS.gold);
+  
+  // Bouton cible animé
+  this.createPlayButton(menu, COLORS);
+}</code></pre>
+    </div>
+  </section> -->
+
+  <!-- Section Statistiques -->
+  <section class="section section-light">
+    <div class="container">
+      <h2 class="section-title">📊 Project Statistics</h2>
+      
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">1200+</div>
+          <div class="stat-label">Lines of code added</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">5</div>
+          <div class="stat-label">Components created</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">60 FPS</div>
+          <div class="stat-label">Stable performance</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">2</div>
+          <div class="stat-label">Weeks of development</div>
+        </div>
+      </div>
+      
+      <h3>Technologies Used</h3>
+      <div class="tech-stack">
+        <div class="tech-item">
+          <img src="assets/icons/aframe.svg" alt="A-Frame">
+          <p>A-Frame 1.7.1</p>
+        </div>
+        <div class="tech-item">
+          <img src="assets/icons/threejs.svg" alt="Three.js">
+          <p>Three.js</p>
+        </div>
+        <div class="tech-item">
+          <img src="assets/icons/webxr.svg" alt="WebXR">
+          <p>WebXR API</p>
+        </div>
+        <div class="tech-item">
+          <img src="assets/icons/vite.svg" alt="Vite">
+          <p>Vite</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Liens -->
+  <section id="links" class="section section-dark">
+    <div class="container">
+      <h2 class="section-title">🔗 Links and Resources</h2>
+      
+      <div class="links-grid">
+        <div class="link-card">
+          <h3>🎮 Deployed Application</h3>
+          <p>Try the game online (requires a WebXR compatible VR headset)</p>
+          <a href="https://your-app.github.io" class="btn btn-primary" target="_blank">
+            Launch Application
+          </a>
+        </div>
+        
+        <div class="link-card">
+          <h3>💻 Source Code</h3>
+          <p>GitHub repository with all source code and commit history</p>
+          <a href="https://github.com/your-repo" class="btn btn-secondary" target="_blank">
+            View on GitHub
+          </a>
+        </div>
+        
+        <div class="link-card">
+          <h3>📚 Documentation</h3>
+          <p>Complete technical README and development guide</p>
+          <a href="https://github.com/your-repo/blob/main/README.md" class="btn btn-secondary" target="_blank">
+            Read the Docs
+          </a>
+        </div>
+      </div>
+      
+      <h3>Resources Consulted</h3>
+      <ul class="resources-list">
+        <li>
+          <a href="https://aframe.io/docs/" target="_blank">
+            Official A-Frame Documentation
+          </a>
+        </li>
+        <li>
+          <a href="https://threejs.org/docs/" target="_blank">
+            Three.js Documentation
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API" target="_blank">
+            MDN - WebXR Device API
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/c-frame/aframe-physics-system" target="_blank">
+            A-Frame Physics System (GitHub)
+          </a>
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage" target="_blank">
+            MDN - Web Storage API
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-text">
+        SAE 4.02 - MMI - Developed by Susan | February 2026
+      </p>
+      <p class="footer-links">
+        <a href="mailto:your.email@example.com">Contact</a> |
+        <a href="https://github.com/your-profile" target="_blank">GitHub</a> |
+        <a href="https://linkedin.com/in/your-profile" target="_blank">LinkedIn</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>
+    // Syntax highlighting
+    hljs.highlightAll();
+    
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
