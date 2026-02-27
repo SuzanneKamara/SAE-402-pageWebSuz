@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAE 4.02 - Individual Improvements | Susan</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Highlight.js for code syntax -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/a11y-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  
+  <link rel="stylesheet" href="style-brutalist.css">
+</head>
+<body>
+  <!-- Fixed Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <h1 class="nav-logo">⚔ Archery XR</h1>
+      <ul class="nav-menu">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#score">Local Score</a></li>
+        <li><a href="#targets">Moving Targets</a></li>
+        <li><a href="#links">Links</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">SAE 4.02</h1>
+      <h2 class="hero-subtitle">Individual Improvements</h2>
+      <p class="hero-description">
+        Archery XR - Extended Reality Archery Game with WebXR
+      </p>
+      <p class="hero-author">
+        Student: <strong>Susan</strong> | MMI 2 | February 2026
+      </p>
+      <div class="hero-buttons">
+        <a href="index.html" class="btn btn-primary">
+          Launch Application
+        </a>
+        <a href="https://github.com/your-repo" class="btn btn-secondary" target="_blank">
+          Source Code
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overview Section -->
+  <section id="overview" class="section section-light">
+    <div class="container">
+      <h2 class="section-title">Overview</h2>
+      <p class="section-intro">
+        During the last 2 weeks of the project, I developed <strong>2 major improvements</strong> 
+        that significantly enhance the gameplay experience of our WebXR archery game.
+      </p>
+      
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"></div>
+          <h3>Persistent Score</h3>
+          <p>Best score saved in localStorage</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"></div>
+          <h3>Moving Targets</h3>
+          <p>Adaptive circular trajectories</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video Demonstrations Section -->
+  <section id="videos" class="section section-dark">
+    <div class="container">
+      <h2 class="section-title">Video Demonstrations</h2>
+      
+      <div class="content-grid">
+        <div class="content-media">
+          <div class="video-placeholder">
+            <div class="placeholder-icon"></div>
+            <p>Video Demo: Score Persistence</p>
+            <small>Shows best score display and new record detection</small>
+          </div>
+          <p class="media-caption">
+            Demonstration of score persistence across browser sessions
+          </p>
+        </div>
+
+        <div class="content-media">
+          <div class="video-placeholder">
+            <div class="placeholder-icon"></div>
+            <p>Video Demo: Moving Targets</p>
+            <small>Shows circular trajectories on different planes</small>
+          </div>
+          <p class="media-caption">
+            Multiple targets moving in circular patterns with collision avoidance
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature 1: Persistent Score -->
+  <section id="score" class="section section-dark">
+    <div class="container">
+      <h2 class="section-title">Local Score Persistence</h2>
+      
+      <div class="content-text">
+          <h3>How it Works</h3>
+          <p>
+            The system uses the browser's <code>localStorage</code> API to automatically 
+            save the player's best score. At the end of each game, the current score is 
+            compared to the previous record.
+          </p>
+          
+          <h4>Technical Implementation</h4>
+          <pre><code class="language-javascript">// File: src/systems/game-manager.js
+endGame: function () {
+  console.log("🏁 Game over!");
+  this.stopGame();
+  
+  // Retrieve and compare best score
+  const storedBestScore = Number(
+    localStorage.getItem("bestScore") || 0
+  );
+  const currentBestScore = Number.isNaN(storedBestScore) 
+    ? 0 
+    : storedBestScore;
+  const newBestScore = Math.max(
+    currentBestScore, 
+    this.totalScore
+  );
+  
+  this.bestScore = newBestScore;
+  this.isNewRecord = this.totalScore > currentBestScore;
+  
+  // Save new record
+  localStorage.setItem(
+    "bestScore", 
+    newBestScore.toString()
+  );
+
+  // Display end menu with stats
+  this.showEndMenu();
+}</code></pre>
+
+          <h4>Key Benefits</h4>
+          <ul class="benefits-list">
+            <li><strong>Total Persistence</strong>: Score survives browser closure</li>
+            <li><strong>Increased Motivation</strong>: Encourages beating personal records</li>
+            <li><strong>Robustness</strong>: Handles invalid values (NaN, null)</li>
+            <li><strong>Performance</strong>: Instant access without server requests</li>
+          </ul>
+        </div>
+    </div>
+  </section>
+
+  <!-- Feature 2: Moving Targets -->
+  <section id="targets" class="section section-light">
+    <div class="container">
+      <h2 class="section-title">Circular Moving Targets System</h2>
+      
+      <div class="content-text">
+          <h3>Concept</h3>
+          <p>
+            Targets follow circular trajectories in 3D space. The system automatically 
+            detects obstacles (walls, ceiling, floor) and adapts the movement radius 
+            to avoid collisions with the real environment.
+          </p>
+          
+          <h4>Space Detection Algorithm</h4>
+          <pre><code class="language-javascript">// File: src/systems/game-manager.js
+calculateAvailableMovementSpace: function (
+  spawnPosition, 
+  surfaceNormal
+) {
+  const raycaster = new THREE.Raycaster();
+  raycaster.near = 0.01;
+  raycaster.far = 5.0;
+  
+  // 8 test directions (right, left, up, down + diagonals)
+  const rightDir = new THREE.Vector3(
+    -surfaceNormal.z, 
+    0, 
+    surfaceNormal.x
+  ).normalize();
+  const upDir = new THREE.Vector3(0, 1, 0);
+  
+  // Max distances before collision
+  let maxAmplitudeX = 1.2;  // Width
+  let maxAmplitudeY = 1.0;  // Height
+  let maxAmplitudeZ = 0.8;  // Depth
+  
+  const testDirections = [
+    { dir: rightDir, axis: 'X', name: 'right' },
+    { dir: rightDir.clone().negate(), axis: 'X', name: 'left' },
+    { dir: upDir, axis: 'Y', name: 'up' },
+    // ... other directions
+  ];
+  
+  // Raycast to detect obstacles
+  for (const test of testDirections) {
+    raycaster.set(spawnPosition, test.dir);
+    const hits = raycaster.intersectObjects(
+      collisionObjects, 
+      false
+    );
+    
+    if (hits.length > 0) {
+      const distance = hits[0].distance;
+      // Safety margin of 20cm
+      const safeDistance = Math.max(
+        0.10, 
+        distance - 0.20
+      );
+      
+      if (test.axis === 'X') {
+        maxAmplitudeX = Math.min(maxAmplitudeX, safeDistance);
+      } else if (test.axis === 'Y') {
+        maxAmplitudeY = Math.min(maxAmplitudeY, safeDistance);
+      } else if (test.axis === 'Z') {
+        maxAmplitudeZ = Math.min(maxAmplitudeZ, safeDistance);
+      }
+    }
+  }
+  
+  return { 
+    x: maxAmplitudeX, 
+    y: maxAmplitudeY, 
+    z: maxAmplitudeZ 
+  };
+}</code></pre>
+
+          <h4>Circular Motion Component</h4>
+          <pre><code class="language-javascript">// File: src/components/flying-target-simple.js
+tick: function (time, deltaTime) {
+  if (!this.data.enabled) return;
+  
+  // Increment time
+  const dt = deltaTime ? (deltaTime / 1000) : 0.016;
+  this.time += dt * this.data.speed;
+  
+  // Calculate angle and position on circle
+  const angle = this.time;
+  const cosAngle = Math.cos(angle);
+  const sinAngle = Math.sin(angle);
+  const radius = this.effectiveRadius;
+  
+  // New position based on plane (xy, xz, or yz)
+  let newX = this.centerX;
+  let newY = this.centerY;
+  let newZ = this.centerZ;
+  
+  switch (this.data.plane) {
+    case "xy": // Vertical plane
+      newX = this.centerX + cosAngle * radius;
+      newY = this.centerY + sinAngle * radius;
+      break;
+    case "xz": // Horizontal plane
+      newX = this.centerX + cosAngle * radius;
+      newZ = this.centerZ + sinAngle * radius;
+      break;
+    case "yz": // Sagittal plane
+      newY = this.centerY + cosAngle * radius;
+      newZ = this.centerZ + sinAngle * radius;
+      break;
+  }
+  
+  // Apply new position
+  this.el.object3D.position.set(newX, newY, newZ);
+}</code></pre>
+
+          <h4>Technical Features</h4>
+          <ul class="benefits-list">
+            <li><strong>3 Rotation Planes</strong>: Vertical (XY), Horizontal (XZ), Sagittal (YZ)</li>
+            <li><strong>Auto-Detection</strong>: Optimal plane selection based on available space</li>
+            <li><strong>Optimized Performance</strong>: Reusable objects, no memory allocation in tick()</li>
+            <li><strong>Safety</strong>: 20cm margin to avoid wall collisions</li>
+          </ul>
+        </div>
+    </div>
+  </section>
+
+  <!-- Statistics Section -->
+  <section class="section section-dark">
+    <div class="container">
+      <h2 class="section-title">Development Statistics</h2>
+      
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">2</div>
+          <div class="stat-label">New Components</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">~1,000</div>
+          <div class="stat-label">Lines of Code</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">7</div>
+          <div class="stat-label">Files Modified</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">2</div>
+          <div class="stat-label">Weeks Duration</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technologies Section -->
+  <section class="section section-light">
+    <div class="container">
+      <h2 class="section-title">Technologies Used</h2>
+      
+      <div class="tech-grid">
+        <div class="tech-card">
+          <h3>A-Frame 1.7.1</h3>
+          <p>WebXR Framework for VR experiences</p>
+        </div>
+        <div class="tech-card">
+          <h3>Three.js</h3>
+          <p>3D graphics library (via A-Frame)</p>
+        </div>
+        <div class="tech-card">
+          <h3>WebXR API</h3>
+          <p>Real surface detection and spatial anchors</p>
+        </div>
+        <div class="tech-card">
+          <h3>localStorage API</h3>
+          <p>Client-side score persistence</p>
+        </div>
+        <div class="tech-card">
+          <h3>Vite</h3>
+          <p>Modern build tool and dev server</p>
+        </div>
+        <div class="tech-card">
+          <h3>JavaScript ES6+</h3>
+          <p>Modern JavaScript features</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Links Section -->
+  <section id="links" class="section section-dark">
+    <div class="container">
+      <h2 class="section-title">Links and Resources</h2>
+      
+      <div class="links-grid">
+        <div class="link-card">
+          <h3>Live Application</h3>
+          <a href="index.html" class="link-button">Launch Archery XR</a>
+        </div>
+        <div class="link-card">
+          <h3>Source Code</h3>
+          <a href="https://github.com/your-username/archery-xr" class="link-button" target="_blank">View on GitHub</a>
+        </div>
+        <div class="link-card">
+          <h3>Documentation</h3>
+          <a href="https://aframe.io/docs/" class="link-button" target="_blank">A-Frame Docs</a>
+        </div>
+        <div class="link-card">
+          <h3>WebXR Info</h3>
+          <a href="https://github.com/immersive-web/webxr/blob/master/explainer.md" class="link-button" target="_blank">WebXR Explainer</a>
+        </div>
+      </div>
+      
+      <div class="resources-section">
+        <h3>Resources Consulted</h3>
+        <ul class="resources-list">
+          <li><a href="https://aframe.io/docs/1.7.0/introduction/" target="_blank">A-Frame Official Documentation</a></li>
+          <li><a href="https://threejs.org/docs/" target="_blank">Three.js Documentation</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API" target="_blank">MDN WebXR Device API</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage" target="_blank">MDN localStorage API</a></li>
+          <li><a href="https://github.com/aframevr/aframe/tree/master/examples" target="_blank">A-Frame Examples Repository</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Future Improvements Section -->
+  <section class="section section-light">
+    <div class="container">
+      <h2 class="section-title">Future Improvements (Not Implemented)</h2>
+      
+      <div class="future-card">
+        <h3>Enemy Archer </h3>
+        <p>
+          A system that spawns arrows from random positions, aimed at the player's hitbox. 
+          The "enemy archer" has no physical form - it's simply an arrow spawning mechanism 
+          that creates the illusion of an invisible opponent attacking the player.
+        </p>
+        <pre><code class="language-javascript">// Concept (not implemented)
+AFRAME.registerComponent('enemy-archer', {
+  schema: {
+    accuracy: { type: 'number', default: 0.7 },
+    shootInterval: { type: 'number', default: 3000 },
+    spawnRadius: { type: 'number', default: 5.0 }
+  },
+  
+  init: function() {
+    this.shootTimer = setInterval(() => {
+      this.spawnArrowAtPlayer();
+    }, this.data.shootInterval);
+  },
+  
+  spawnArrowAtPlayer: function() {
+    // Get player/camera position (hitbox target)
+    const playerPos = this.el.sceneEl.camera
+      .getWorldPosition(new THREE.Vector3());
+    
+    // Random spawn position around player
+    const angle = Math.random() * Math.PI * 2;
+    const spawnPos = new THREE.Vector3(
+      playerPos.x + Math.cos(angle) * this.data.spawnRadius,
+      playerPos.y + (Math.random() - 0.5) * 2,
+      playerPos.z + Math.sin(angle) * this.data.spawnRadius
+    );
+    
+    // Calculate direction toward player
+    const direction = new THREE.Vector3()
+      .subVectors(playerPos, spawnPos)
+      .normalize();
+    
+    // Add inaccuracy based on accuracy parameter
+    const inaccuracy = 1 - this.data.accuracy;
+    direction.x += (Math.random() - 0.5) * inaccuracy;
+    direction.y += (Math.random() - 0.5) * inaccuracy;
+    direction.z += (Math.random() - 0.5) * inaccuracy;
+    direction.normalize();
+    
+    // Spawn arrow with velocity toward player
+    const arrow = document.createElement('a-entity');
+    arrow.setAttribute('position', spawnPos);
+    arrow.setAttribute('arrow-physics', {
+      velocity: direction.multiplyScalar(8) // 8 m/s
+    });
+    this.el.sceneEl.appendChild(arrow);
+  }
+});</code></pre>
+        <p><strong>Technical Complexity:</strong></p>
+        <ul>
+          <li>Random spawn position calculation around player</li>
+          <li>Direction vector from spawn point to player hitbox</li>
+          <li>Accuracy/inaccuracy system for realistic behavior</li>
+          <li>Arrow trajectory toward moving player target</li>
+          <li>Collision detection between enemy arrows and player</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conclusion Section -->
+  <section class="section section-dark">
+    <div class="container">
+      <h2 class="section-title">Conclusion</h2>
+      
+      <div class="conclusion-content">
+        <p class="conclusion-text">
+          These individual improvements have significantly enriched the gaming experience by adding:
+        </p>
+        <ul class="conclusion-list">
+          <li><strong>Data persistence</strong> to retain players through score tracking</li>
+          <li><strong>Dynamic challenges</strong> with moving targets</li>
+        </ul>
+        <p class="conclusion-text">
+          The project demonstrates mastery of advanced WebXR concepts, 3D physics, 
+          and A-Frame's Entity-Component-System (ECS) architecture.
+        </p>
+        <div class="conclusion-footer">
+          <p><strong>SAE 4.02 - MMI - Individual Version</strong></p>
+          <p>February 2026</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Susan - SAE 4.02 - MMI 2</p>
+      <p>Archery XR - Extended Reality Archery Game</p>
+    </div>
+  </footer>
+
+  <!-- Initialize Highlight.js -->
+  <script>
+    hljs.highlightAll();
+  </script>
+</body>
+</html>
