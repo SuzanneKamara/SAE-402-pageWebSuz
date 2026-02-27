@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SAE 4.02 - Individual Improvements | Susan</title>
+  <title>SAE 4.02 - Individual Improvements | Suzanne KAMARA</title>
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,7 +39,7 @@
         Archery XR - Extended Reality Archery Game with WebXR
       </p>
       <p class="hero-author">
-        Student: <strong>Susan</strong> | MMI 2 | February 2026
+        Student: <strong>Suzanne KAMARA</strong> | MMI 2 | February 2026
       </p>
       <div class="hero-buttons">
         <a href="https://suzannekamara.github.io/SAE-402/" class="btn btn-primary">
@@ -84,25 +84,24 @@
       <div class="content-grid">
         <div class="content-media">
           <div class="video-placeholder">
-            <div class="placeholder-icon"></div>
-            <p>Video Demo: Score Persistence</p>
-            <small>Shows best score display and new record detection</small>
+            <div class="video-container">
+  <iframe 
+    src="https://www.youtube.com/embed/v0PLrD3aLuQ" 
+    frameborder="0" 
+    allowfullscreen
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+  </iframe>
+</div>
+            <p>Video Demo: Score Persistence and Moving Targets</p>
+            <small>Shows best score display and new record detection and Shows circular trajectories on different planes</small>
           </div>
           <p class="media-caption">
-            Demonstration of score persistence across browser sessions
+            Demonstration of score persistence across browser sessions and Multiple targets moving in circular patterns with collision avoidance
+          
           </p>
         </div>
 
-        <div class="content-media">
-          <div class="video-placeholder">
-            <div class="placeholder-icon"></div>
-            <p>Video Demo: Moving Targets</p>
-            <small>Shows circular trajectories on different planes</small>
-          </div>
-          <p class="media-caption">
-            Multiple targets moving in circular patterns with collision avoidance
-          </p>
-        </div>
+       
       </div>
     </div>
   </section>
@@ -362,14 +361,14 @@ tick: function (time, deltaTime) {
           <h3>Source Code</h3>
           <a href="https://github.com/your-username/archery-xr" class="link-button" target="_blank">View on GitHub</a>
         </div>
-        <div class="link-card">
+        <!-- <div class="link-card">
           <h3>Documentation</h3>
           <a href="https://aframe.io/docs/" class="link-button" target="_blank">A-Frame Docs</a>
         </div>
         <div class="link-card">
           <h3>WebXR Info</h3>
           <a href="https://github.com/immersive-web/webxr/blob/master/explainer.md" class="link-button" target="_blank">WebXR Explainer</a>
-        </div>
+        </div> -->
       </div>
       
       <div class="resources-section">
@@ -453,6 +452,23 @@ AFRAME.registerComponent('enemy-archer', {
           <li>Arrow trajectory toward moving player target</li>
           <li>Collision detection between enemy arrows and player</li>
         </ul>
+<br>
+<br>
+ <h3>A more complex menu </h3>
+ <ul>
+          <li>pause, resume and stop features</li>
+          <li>personnalisation (volume control)</li>
+        </ul>
+<br>
+<br>
+<h3>A better spawn mechanic for the targets </h3>
+<li>using scene mesh to determine the spawn area instead of the targets spawning on scene mesh</li>
+         
+<br>
+<br>
+<h3>Targets that take into account the scene mesh </h3>
+<li>making sure the arrows don't just pass throught the surfaces put either are planted in said surfaces or bounce on them</li>
+         
       </div>
     </div>
   </section>
@@ -485,7 +501,7 @@ AFRAME.registerComponent('enemy-archer', {
   <!-- Footer -->
   <footer class="footer">
     <div class="container">
-      <p>&copy; 2026 Susan - SAE 4.02 - MMI 2</p>
+      <p>&copy; 2026 Suzanne KAMARA- SAE 4.02 - MMI 2</p>
       <p>Archery XR - Extended Reality Archery Game</p>
     </div>
   </footer>
